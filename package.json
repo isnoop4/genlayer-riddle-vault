@@ -1,0 +1,19 @@
+{
+  "name": "genlayer-riddle-vault",
+  "version": "1.0.0",
+  "description": "Riddle Vault - a commit-reveal riddle game on GenLayer where a guess wins by meaning",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy/deploy.mjs",
+    "play": "node deploy/play.mjs",
+    "state": "node deploy/state.mjs",
+    "record": "node deploy/record.mjs",
+    "test:logic": "python3 tests/test_logic.py",
+    "test": "python -m pytest tests/ -v",
+    "lint": "genvm-lint check contracts/riddle_vault.py"
+  },
+  "dependencies": {
+    "genlayer-js": "2.2.0"
+  }
+}

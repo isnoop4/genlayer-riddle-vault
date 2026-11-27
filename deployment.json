@@ -1,0 +1,48 @@
+{
+  "network": "studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "deployer": "0xfD7d408f5Cc0A4d507bDc41c48B4A00A8C9Fc399",
+  "deployTx": "0x2d58a3df55084e0e35c25f89875a345e9f4d8e945e92d48dcd35d002a942ee56",
+  "deployFinalized": true,
+  "deployResult": "MAJORITY_AGREE",
+  "contractAddress": "0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7",
+  "explorer": "https://explorer-studio.genlayer.com/address/0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7",
+  "commitmentCheck": "sha256(salt + ':' + answer) matches a local computation",
+  "verified": true,
+  "liveRun": {
+    "recordedAt": "2026-11-27 09:33 UTC",
+    "riddles": {
+      "0": {
+        "status": "OPEN",
+        "winner_index": -1,
+        "paid_wei": "0"
+      },
+      "1": {
+        "status": "OPEN",
+        "winner_index": -1,
+        "paid_wei": "0"
+      },
+      "2": {
+        "status": "FORFEITED",
+        "winner_index": -1,
+        "paid_wei": "700000000000000000"
+      },
+      "3": {
+        "status": "WON",
+        "winner_index": 2,
+        "paid_wei": "1400000000000000000"
+      },
+      "4": {
+        "status": "UNSOLVED",
+        "winner_index": -1,
+        "paid_wei": "700000000000000000"
+      },
+      "5": {
+        "status": "WON",
+        "winner_index": 0,
+        "paid_wei": "600000000000000000"
+      }
+    }
+  }
+}
