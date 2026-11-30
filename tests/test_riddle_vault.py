@@ -60,6 +60,18 @@ def llm(vm, *flags, manip=()):
 @pytest.fixture()
 def env():
     vm = VMContext()
+    # Creators and players are accounts: every payout must be an external
+    # message (EthSend), never an internal one (PostMessage), which an
+    # account cannot receive.
+    vm.external_sends = []
+
+    def _hook(_vm, request):
+        assert "PostMessage" not in request, "an account cannot receive an internal message"
+        if "EthSend" in request:
+            vm.external_sends.append(int(request["EthSend"]["value"]))
+        return None
+
+    vm._gl_call_hook = _hook
     creator, alice, bob, carol, dave = create_test_addresses(5)
     return vm, creator, alice, bob, carol, dave
 
@@ -304,6 +316,7 @@ def test_reworded_guess_wins_the_pot(env):
         assert out["paid_wei"] == str(PRIZE + 3 * FEE)             # prize + all three fees
         summary = json.loads(contract.get_summary())
         assert summary["total_paid_wei"] == str(PRIZE + 3 * FEE)
+        assert sum(vm.external_sends) == PRIZE + 3 * FEE, "the pot left as an external message"
         assert summary["locked_wei"] == "0" and summary["status_counts"] == {"WON": 1}
         assert vm.run_validator() is True
         with pytest.raises(Exception):

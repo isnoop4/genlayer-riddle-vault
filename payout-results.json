@@ -1,0 +1,243 @@
+{
+  "contract": "0x5B65A520e32F1e417EA879B9517658CF619E83c9",
+  "rpc": "https://studio.genlayer.com/api",
+  "startedAt": "2026-11-30T17:50:03.084Z",
+  "riddles": [
+    {
+      "name": "won by a reworded guess",
+      "expected": "WON",
+      "steps": [
+        {
+          "label": "create_riddle",
+          "functionName": "create_riddle",
+          "from": "0xA0567c2869485b163579Cd22176B32B13bff95dc",
+          "value": "1000000000000000000",
+          "tx": "0xe4d6a069bd45f68afca39749db0ec742f67a565c5984ffe176a2475b276787d8",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "guess 1",
+          "functionName": "guess",
+          "from": "0x5FdE8A50982C519570dD68E3669ca338457e38D8",
+          "value": "200000000000000000",
+          "tx": "0xf5f2cccdb61854a5b078e0eabaad61a8f9b7219116bbdbe786569243a2032bde",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "guess 2",
+          "functionName": "guess",
+          "from": "0x42f9568c249FC58B62CF41b4E2C66325E39C87Ee",
+          "value": "200000000000000000",
+          "tx": "0x94337160b23d7b892223707d7117ad716d8fa8120541fda10da79c953d00f6fc",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "reveal",
+          "functionName": "reveal",
+          "from": "0xA0567c2869485b163579Cd22176B32B13bff95dc",
+          "value": "0",
+          "tx": "0x67f3916857e75d089349d747c0bea8d45fd3633b32e204a7758fa6ca65c8f7bf",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "judge",
+          "functionName": "judge",
+          "from": "0x8E0a451Ab2FEe77a86d8D636741E14Cc9eF38DAf",
+          "value": "0",
+          "tx": "0x1ce3f3251a2080dc355f6d591a197472a055c44ad217874bd8fd9219bdea6828",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "payout": {
+            "payee": "0x42f9568c249FC58B62CF41b4E2C66325E39C87Ee",
+            "payeeRole": "player 2 (winner)",
+            "payeeIsSender": false,
+            "amount": "1400000000000000000",
+            "before": {
+              "payee": "9799921371999999177",
+              "contract": "1400000000000000000"
+            },
+            "after": {
+              "payee": "11199921371999999177",
+              "contract": "0"
+            },
+            "payeeChange": "1400000000000000000",
+            "contractChange": "-1400000000000000000",
+            "arrived": true
+          }
+        }
+      ],
+      "riddleId": 0,
+      "creator": "0xA0567c2869485b163579Cd22176B32B13bff95dc",
+      "question": "I have two hands and a face, but no arms and no eyes. What am I?",
+      "players": [
+        "0x5FdE8A50982C519570dD68E3669ca338457e38D8",
+        "0x42f9568c249FC58B62CF41b4E2C66325E39C87Ee"
+      ],
+      "answer": "a clock",
+      "salt": "e7dcda58067adf2e3a2f0791",
+      "final": {
+        "status": "WON",
+        "winner_index": 1,
+        "winner": "0x42f9568c249fc58b62cf41b4e2c66325e39c87ee",
+        "paid_wei": "1400000000000000000",
+        "note": "Guess #2 matched the answer first; the pot went to its player.",
+        "guesses": [
+          {
+            "index": 0,
+            "player": "0x5fde8a50982c519570dd68e3669ca338457e38d8",
+            "text": "a mirror",
+            "rejected": false,
+            "match": false
+          },
+          {
+            "index": 1,
+            "player": "0x42f9568c249fc58b62cf41b4e2c66325e39c87ee",
+            "text": "a wall clock that tells the time",
+            "rejected": false,
+            "match": true
+          }
+        ]
+      },
+      "asExpected": true
+    },
+    {
+      "name": "unsolved, pot back to the creator",
+      "expected": "UNSOLVED",
+      "steps": [
+        {
+          "label": "create_riddle",
+          "functionName": "create_riddle",
+          "from": "0xddf6CC6B1cE8025F32c61dD3Bbce7e786c3FB777",
+          "value": "500000000000000000",
+          "tx": "0xaa5a69ecfb4ff73d060bac9973b5e9eb0a2259ef099b7fd64e73e7fcfb93d5ee",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "guess 1",
+          "functionName": "guess",
+          "from": "0x41c9fFBF7038426CB4b31Bc38e7c07Bf04256604",
+          "value": "100000000000000000",
+          "tx": "0x08934dfc9e07b2d5d07da904333c6e9c265875b67b7d41f5d7a3ff5bf254de54",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "guess 2",
+          "functionName": "guess",
+          "from": "0x3c1B0feaCf93AfdBef233d6970902f03199907e6",
+          "value": "100000000000000000",
+          "tx": "0x445527deed8ee8331a803fe2862be22be0cf60ce7405604517f2cffb11adb602",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "reveal",
+          "functionName": "reveal",
+          "from": "0xddf6CC6B1cE8025F32c61dD3Bbce7e786c3FB777",
+          "value": "0",
+          "tx": "0x5db2e7fe4a14974755f05f076461f5cc6d872e4fce941ef39e119e5433cf7713",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN"
+        },
+        {
+          "label": "judge",
+          "functionName": "judge",
+          "from": "0x19096C0BA591d540CB0DceeC4010AF2546644Fba",
+          "value": "0",
+          "tx": "0xc517f6541cb34d45995cca18d776a94b3e816ea7401313462a0da2ccfd50eb84",
+          "status": "FINALIZED",
+          "result": "MAJORITY_AGREE",
+          "execution": "FINISHED_WITH_RETURN",
+          "payout": {
+            "payee": "0xddf6CC6B1cE8025F32c61dD3Bbce7e786c3FB777",
+            "payeeRole": "creator",
+            "payeeIsSender": false,
+            "amount": "700000000000000000",
+            "before": {
+              "payee": "9499842743999998354",
+              "contract": "700000000000000000"
+            },
+            "after": {
+              "payee": "10199842743999998354",
+              "contract": "0"
+            },
+            "payeeChange": "700000000000000000",
+            "contractChange": "-700000000000000000",
+            "arrived": true
+          }
+        }
+      ],
+      "riddleId": 1,
+      "creator": "0xddf6CC6B1cE8025F32c61dD3Bbce7e786c3FB777",
+      "question": "The more you take of me, the more you leave behind. What am I?",
+      "players": [
+        "0x41c9fFBF7038426CB4b31Bc38e7c07Bf04256604",
+        "0x3c1B0feaCf93AfdBef233d6970902f03199907e6"
+      ],
+      "answer": "footsteps",
+      "salt": "6af34d8bea330232bac1f388",
+      "final": {
+        "status": "UNSOLVED",
+        "winner_index": -1,
+        "winner": "",
+        "paid_wei": "700000000000000000",
+        "note": "No guess matched the answer; the pot returned to the creator.",
+        "guesses": [
+          {
+            "index": 0,
+            "player": "0x41c9ffbf7038426cb4b31bc38e7c07bf04256604",
+            "text": "money",
+            "rejected": false,
+            "match": false
+          },
+          {
+            "index": 1,
+            "player": "0x3c1b0feacf93afdbef233d6970902f03199907e6",
+            "text": "photographs",
+            "rejected": false,
+            "match": false
+          }
+        ]
+      },
+      "asExpected": true
+    }
+  ],
+  "summary": {
+    "riddles": 2,
+    "status_counts": {
+      "WON": 1,
+      "UNSOLVED": 1
+    },
+    "locked_wei": "0",
+    "total_paid_wei": "2100000000000000000",
+    "balance_wei": "0",
+    "now": 1796061696,
+    "limits": {
+      "max_question": 500,
+      "max_answer": 120,
+      "max_guess": 120,
+      "max_guesses": 20,
+      "min_window": 60,
+      "max_window": 2592000,
+      "min_salt": 8,
+      "max_salt": 64,
+      "judge_grace": 604800
+    }
+  },
+  "contractBalanceAfter": "0",
+  "finishedAt": "2026-11-30T18:01:35.952Z"
+}

@@ -69,6 +69,20 @@ import json
 from genlayer import *
 
 
+# Creators and players are ordinary accounts. They live on the chain layer,
+# not in GenVM, so GEN reaches them only as an EXTERNAL message, sent through
+# an EVM interface. gl.get_contract_at(addr).emit_transfer() is an internal
+# (contract to contract) message: an account cannot receive it, the message
+# is skipped and the value stays in this contract.
+@gl.evm.contract_interface
+class _Payee:
+    class View:
+        pass
+
+    class Write:
+        pass
+
+
 # ----------------------------------------------------------------------
 # Limits
 # ----------------------------------------------------------------------
@@ -390,7 +404,7 @@ class RiddleVault(gl.Contract):
     def _pay(self, addr_hex: str, amount: int) -> None:
         if amount <= 0:
             return
-        gl.get_contract_at(Address(addr_hex)).emit_transfer(value=u256(amount))
+        _Payee(Address(addr_hex)).emit_transfer(value=u256(amount))
         self.total_paid = u256(int(self.total_paid) + amount)
 
     def _pot(self, riddle: dict) -> int:

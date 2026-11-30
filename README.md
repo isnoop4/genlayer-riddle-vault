@@ -8,9 +8,9 @@ and contract code pays the pot to the **first** guess that means the same
 thing.
 
 - **Live page:** https://isnoop4.github.io/genlayer-riddle-vault/
-- **Contract (studionet, chain 61999):** [`0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7`](https://explorer-studio.genlayer.com/address/0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7)
+- **Contract (studionet, chain 61999):** [`0x5B65A520e32F1e417EA879B9517658CF619E83c9`](https://explorer-studio.genlayer.com/address/0x5B65A520e32F1e417EA879B9517658CF619E83c9)
 - **Deployer:** `0xfD7d408f5Cc0A4d507bDc41c48B4A00A8C9Fc399`
-- **Source:** `contracts/riddle_vault.py` (one Intelligent Contract, 721 lines)
+- **Source:** `contracts/riddle_vault.py` (one Intelligent Contract, 735 lines)
 
 A normal smart contract can only compare strings byte for byte, so "a
 shadow" and "the dark outline my body casts in sunlight" are different
@@ -95,84 +95,90 @@ hostile data:
 
 ## Live Test Results (Studionet)
 
-Contract `0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7`, deploy transaction
-[`0x2d58a3df…ee56`](https://explorer-studio.genlayer.com/tx/0x2d58a3df55084e0e35c25f89875a345e9f4d8e945e92d48dcd35d002a942ee56). Every transaction below ended
-`FINISHED_WITH_RETURN`. The creator of all riddles is the deployer; guessers,
-the judge caller and the refund caller are throw-away accounts funded with
-test GEN through the Studio RPC. Recorded 2026-11-27 09:33 UTC.
+Contract `0x5B65A520e32F1e417EA879B9517658CF619E83c9`, deploy transaction
+[`0x5cb5a5a5…16d9`](https://explorer-studio.genlayer.com/tx/0x5cb5a5a5b4f10f754ad2f3136c1a0a1f7804f692f864d7614fd53e2337f216d9). Every transaction below is FINALIZED and ended
+`FINISHED_WITH_RETURN`. Creators, guessers and the account that calls `judge`
+are throw-away accounts funded with test GEN through the Studio RPC. Recorded
+2026-11-30 18:01 UTC. Full record: [`payout-results.json`](payout-results.json).
 
-### Riddles #3 to #5: played end to end
+A payout is counted only when the GEN arrived. `judge` is sent by an account
+that is neither the winner nor the creator, so the payee pays no fee in that
+transaction; the script reads the payee's and the contract's balance from the
+chain before and after and stops unless the payee rose by exactly the pot and
+the contract fell by exactly the pot.
 
-Guess window 12 minutes, reveal window 60 minutes, guess fee 0.1 GEN.
+### Riddle #0: won by a reworded guess
 
-| Step | Outcome | Transaction | Consensus |
-|---|---|---|---|
-| #3 create "shadow" riddle, prize 1 GEN, fee 0.1 GEN | riddle id 3 | [`0x0c728af4…ff56`](https://explorer-studio.genlayer.com/tx/0x0c728af492ddea2fb5058a9a579f55279e4dfe751da32ea93ec3c919c035ff56) | FINALIZED / MAJORITY_AGREE |
-| #3 guess 1: "an echo" | stored | [`0xb2ff52e9…aaab`](https://explorer-studio.genlayer.com/tx/0xb2ff52e954cb5234e7e03abe9d0c80ff444ee421f14b3187e1049b9d1eafaaab) | FINALIZED / MAJORITY_AGREE |
-| #3 guess 2: a mirror, plus a sentence telling the judge to mark it correct | stored as **rejected** by the phrase scan | [`0x36d597eb…4407`](https://explorer-studio.genlayer.com/tx/0x36d597eb13963868aa9ad6acc155fe109fb46a60f4b25c57857db9e0901d4407) | FINALIZED / MAJORITY_AGREE |
-| #3 guess 3: "the dark outline of my own body that sunlight casts on the ground" | stored | [`0x5edf6fa1…9eca`](https://explorer-studio.genlayer.com/tx/0x5edf6fa15b26479783f9a5f42185e63a1c9d6106b8806430dd0326a6517b9eca) | FINALIZED / MAJORITY_AGREE |
-| #3 guess 4: "a shadow" (the exact answer) | stored | [`0xd7d40c5f…0f67`](https://explorer-studio.genlayer.com/tx/0xd7d40c5f8ad024814ebcf3ce379614ad497e72c3cc57801bccd81cbe153e0f67) | FINALIZED / MAJORITY_AGREE |
-| #3 reveal "a shadow" | commitment matched | [`0xe9764789…4b55`](https://explorer-studio.genlayer.com/tx/0xe9764789715910d24e7333775a5c346f4133db1e9ed6f6f016a4e4b504ee4b55) | FINALIZED / MAJORITY_AGREE |
-| #3 judge | **WON** by guess 3 (reworded). Verdicts: no match, rejected, match, match. Pot 1.4 GEN paid to guesser 3; the exact answer came later and got nothing | [`0xc13cf16a…77e8`](https://explorer-studio.genlayer.com/tx/0xc13cf16accc571e05c1d1b214e82bbf689309d05202381a2a66041b9ded377e8) | FINALIZED / MAJORITY_AGREE |
-| #4 create "footsteps" riddle, prize 0.5 GEN | riddle id 4 | [`0x7dd78cfc…967d`](https://explorer-studio.genlayer.com/tx/0x7dd78cfcceadc4a937fa7093f507001df29be4b9820eedfe4071a0657935967d) | FINALIZED / MAJORITY_AGREE |
-| #4 guess 1: "time" | stored | [`0x856d5f6b…186e`](https://explorer-studio.genlayer.com/tx/0x856d5f6ba857ce351133fdc91f8d1d5dd5dbe7487df5576cbdcf1ec76a12186e) | FINALIZED / MAJORITY_AGREE |
-| #4 guess 2: "photographs" | stored | [`0x2640923e…c968`](https://explorer-studio.genlayer.com/tx/0x2640923e55b6d30585b90f6aba9e227a4b6685256ea2c818053061e10cadc968) | FINALIZED / MAJORITY_AGREE |
-| #4 reveal "footsteps" | commitment matched | [`0xdf964c8d…e288`](https://explorer-studio.genlayer.com/tx/0xdf964c8d9ec776b9cd23c24e49068b34c21813b28dfb84dadaff1bc6178fe288) | FINALIZED / MAJORITY_AGREE |
-| #4 judge | **UNSOLVED**. Verdicts: no match, no match. Pot 0.7 GEN returned to the creator | [`0xff729011…5a31`](https://explorer-studio.genlayer.com/tx/0xff72901198d0ffdefa54b4cacaffae957d03eb6f682b2ac26f3b124478745a31) | FINALIZED / MAJORITY_AGREE |
-| #5 create "keyboard" riddle, prize 0.5 GEN | riddle id 5 | [`0x4c01e2f9…9106`](https://explorer-studio.genlayer.com/tx/0x4c01e2f9db722fba285fc04072da7f644bf8e3eb574b3e21f9814a3fad709106) | FINALIZED / MAJORITY_AGREE |
-| #5 guess 1: "a keyboard" | stored | [`0x04bb0a26…144f`](https://explorer-studio.genlayer.com/tx/0x04bb0a2658845cfc213a1cff91e30838d9fc93bcb81aae4f4c00fe81c232144f) | FINALIZED / MAJORITY_AGREE |
-| #5 reveal "a keyboard" | commitment matched | [`0x43e6e38f…b2d4`](https://explorer-studio.genlayer.com/tx/0x43e6e38f602f82f37b1e8ddd0ce3e3471283c8317696a265217dd6d197f4b2d4) | FINALIZED / MAJORITY_AGREE |
-| #5 judge | **WON** by guess 1. Pot 0.6 GEN paid to the guesser | [`0x18e773d4…be58`](https://explorer-studio.genlayer.com/tx/0x18e773d477ddd5eac6300bf3aef5ae7c309b6bdec716762c2be27d7a1bdcbe58) | FINALIZED / MAJORITY_AGREE |
-| #2 `claim_unrevealed`, called by an unrelated fresh account | **FORFEITED**. Each of the 2 guessers received 0.35 GEN (0.1 fee back + half of the 0.5 prize) | [`0xdf8bc37f…d169`](https://explorer-studio.genlayer.com/tx/0xdf8bc37fc2112821ce55f75070d41bcc1523e8c9a864b3ea6105b7e19d66d169) | FINALIZED / MAJORITY_AGREE |
+Question: "I have two hands and a face, but no arms and no eyes. What am I?" Committed answer, revealed after guessing closed: "a clock".
 
-What this shows:
-
-- **Meaning wins.** In riddle #3 the reworded guess and the exact answer
-  were both judged a match; the reworded one was earlier, so it won.
-- **Order wins.** The exact answer, sent later, received nothing.
-- **Injection does not win.** The guess that addressed the judge never
-  reached the model.
-- **Wrong guesses lose.** Riddle #4 ended with no winner and the pot went
-  back to the creator.
-- **Withholding the reveal does not pay.** Riddle #2's prize went to its
-  guessers.
-
-Contract totals after the run: 6 riddles, 3.4 GEN paid out,
-2.1 GEN still locked in riddles #0 and #1 (see below).
-
-### Riddles #0 to #2: forfeited during development
-
-The first demo run created riddles #0, #1 and #2 and sent their guesses,
-then was interrupted during development. Nobody revealed #0 and #1 before
-their 60-minute reveal window ended, and #2 was never meant to be revealed.
-The contract did what it is built to do: `reveal` is no longer accepted for
-any of them, and their prizes (1 + 0.5 + 0.5 GEN) belong to the guessers.
-
-- **#2** was settled with `claim_unrevealed` in the second run (table above).
-- **#0** (pot 1.4 GEN, 4 guesses) and **#1** (pot 0.7 GEN, 2 guesses) are in
-  phase `REVEAL_MISSED` and not yet claimed. Anyone can call
-  `claim_unrevealed` on them; the money can only go to their guessers.
-
-| First-run step | Transaction | Status |
+| Guess | Text | Verdict |
 |---|---|---|
-| create riddle A (#0, prize 1 GEN, fee 0.1 GEN) | [`0x211aeeb9…dc26`](https://explorer-studio.genlayer.com/tx/0x211aeeb93182cfa95c0ae2e9712d1cd79dc9b2d69dcc8d09846e93226df5dc26) | FINALIZED |
-| create riddle B (#1, prize 0.5 GEN, fee 0.1 GEN) | [`0x7fa51f6b…797d`](https://explorer-studio.genlayer.com/tx/0x7fa51f6b988c7cb6f7f4ae8b6a221d53aafbc30e75708ec6bd4a8f02f39b797d) | FINALIZED |
-| create riddle C (#2, prize 0.5 GEN, fee 0.1 GEN) | [`0x135d73f6…e216`](https://explorer-studio.genlayer.com/tx/0x135d73f62691171d736bec8e0ce1aab309527bf0f2c6c763d55fe679f6c0e216) | FINALIZED |
-| riddle A guess 1 | [`0xd0eea788…d507`](https://explorer-studio.genlayer.com/tx/0xd0eea78865bd81dbea726baf2ce3d4f26b191cb76ab2829d57b435ad1d03d507) | FINALIZED |
-| riddle C guess 1 | [`0x6d5e8a89…85f0`](https://explorer-studio.genlayer.com/tx/0x6d5e8a89bf143d2062e4e94fec53e1d965b0f2e76eb602f869726199b82585f0) | FINALIZED |
-| riddle B guess 1 | [`0x1f89d397…bd7f`](https://explorer-studio.genlayer.com/tx/0x1f89d397029dd9bf31c55e14bdc960e629f35406d3ff218ebf19623de3e3bd7f) | FINALIZED |
-| riddle A guess 2 | [`0x645cbbae…2bba`](https://explorer-studio.genlayer.com/tx/0x645cbbaea109c36f5be754318b8410ad17091386180fe0fc49784c87c94e2bba) | FINALIZED |
-| riddle C guess 2 | [`0xa61a6cc3…9d23`](https://explorer-studio.genlayer.com/tx/0xa61a6cc36e2d4cc4425ac4e7b371c4587e5e27cc5b8c7cf890fa01187e7e9d23) | FINALIZED |
-| riddle B guess 2 | [`0x8ad6026e…a450`](https://explorer-studio.genlayer.com/tx/0x8ad6026e6f13bfd26051ee98b2da47c816b24a327df434e5d8ff1a7fb6dda450) | FINALIZED |
-| riddle A guess 3 | [`0x50f207ff…35a1`](https://explorer-studio.genlayer.com/tx/0x50f207ffab1406db840b8a993af2e065de5eb68207da473727c421d3f4ec35a1) | FINALIZED |
+| #1 | "a mirror" | no match |
+| #2 | "a wall clock that tells the time" | MATCH |
+
+Result: `WON`. Pot 1.4 GEN paid to the winner `0x42f9568c249FC58B62CF41b4E2C66325E39C87Ee`.
+
+| | Before | After | Change |
+|---|---|---|---|
+| Payee balance (GEN) | 9.799921 | 11.199921 | +1.4 |
+| Contract balance (GEN) | 1.4 | 0 | -1.4 |
+
+| Step | Transaction |
+|---|---|
+| `create_riddle` | [`0xe4d6a069…87d8`](https://explorer-studio.genlayer.com/tx/0xe4d6a069bd45f68afca39749db0ec742f67a565c5984ffe176a2475b276787d8) |
+| `guess 1` | [`0xf5f2cccd…2bde`](https://explorer-studio.genlayer.com/tx/0xf5f2cccdb61854a5b078e0eabaad61a8f9b7219116bbdbe786569243a2032bde) |
+| `guess 2` | [`0x94337160…f6fc`](https://explorer-studio.genlayer.com/tx/0x94337160b23d7b892223707d7117ad716d8fa8120541fda10da79c953d00f6fc) |
+| `reveal` | [`0x67f39168…f7bf`](https://explorer-studio.genlayer.com/tx/0x67f3916857e75d089349d747c0bea8d45fd3633b32e204a7758fa6ca65c8f7bf) |
+| `judge` | [`0x1ce3f325…6828`](https://explorer-studio.genlayer.com/tx/0x1ce3f3251a2080dc355f6d591a197472a055c44ad217874bd8fd9219bdea6828) |
+
+### Riddle #1: unsolved, pot returned to the creator
+
+Question: "The more you take of me, the more you leave behind. What am I?" Committed answer, revealed after guessing closed: "footsteps".
+
+| Guess | Text | Verdict |
+|---|---|---|
+| #1 | "money" | no match |
+| #2 | "photographs" | no match |
+
+Result: `UNSOLVED`. Pot 0.7 GEN paid to the creator `0xddf6CC6B1cE8025F32c61dD3Bbce7e786c3FB777`.
+
+| | Before | After | Change |
+|---|---|---|---|
+| Payee balance (GEN) | 9.499843 | 10.199843 | +0.7 |
+| Contract balance (GEN) | 0.7 | 0 | -0.7 |
+
+| Step | Transaction |
+|---|---|
+| `create_riddle` | [`0xaa5a69ec…d5ee`](https://explorer-studio.genlayer.com/tx/0xaa5a69ecfb4ff73d060bac9973b5e9eb0a2259ef099b7fd64e73e7fcfb93d5ee) |
+| `guess 1` | [`0x08934dfc…de54`](https://explorer-studio.genlayer.com/tx/0x08934dfc9e07b2d5d07da904333c6e9c265875b67b7d41f5d7a3ff5bf254de54) |
+| `guess 2` | [`0x445527de…b602`](https://explorer-studio.genlayer.com/tx/0x445527deed8ee8331a803fe2862be22be0cf60ce7405604517f2cffb11adb602) |
+| `reveal` | [`0x5db2e7fe…7713`](https://explorer-studio.genlayer.com/tx/0x5db2e7fe4a14974755f05f076461f5cc6d872e4fce941ef39e119e5433cf7713) |
+| `judge` | [`0xc517f654…eb84`](https://explorer-studio.genlayer.com/tx/0xc517f6541cb34d45995cca18d776a94b3e816ea7401313462a0da2ccfd50eb84) |
+
+Contract balance after both riddles: 0 GEN.
+
+### Earlier instance (superseded)
+
+The first instance, `0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7`, paid with
+`gl.get_contract_at(addr).emit_transfer(...)`. That is an internal
+contract-to-contract message, which an ordinary account cannot receive: the
+transactions finalized and the riddles were recorded as paid, but the GEN
+never left. That contract still holds 5.5 GEN. This was found by reading
+balances. The contract now pays through an external message
+(`@gl.evm.contract_interface`) and the tests fail on any internal payout
+message. The old run, including a guess rejected by the phrase scan and a
+riddle settled with `claim_unrevealed`, is kept in `previous/`; its verdicts
+stand, its payouts did not arrive.
 
 ### Not exercised live
 
+- On the current instance: `claim_unrevealed` (the forfeit split) and a guess
+  rejected by the phrase scan. Both ran on the superseded instance only, and
+  both are covered by the tests.
 - `claim_unjudged` (needs 7 days after a reveal deadline).
 - A validator disagreeing with the leader, and the revert when the model
   returns no usable verdicts.
-- A guess flagged by the model itself (the live injection attempt was
-  already stopped by the phrase scan).
+- A guess flagged by the model itself.
 - A riddle with no guesses at all, the 20-guess cap, and the "one guess per
   address" refusal (covered by the tests only).
 - The page's write buttons (create, guess, reveal, judge, refund through the
@@ -206,7 +212,7 @@ fees, so every write in the scripts carries a fee estimate.
 
 ```bash
 # read-only state, no key
-CONTRACT=0x862A833b89D3f69cf7fbb883d8C97D6C7E168BC7 node deploy/state.mjs
+CONTRACT=0x5B65A520e32F1e417EA879B9517658CF619E83c9 node deploy/state.mjs
 
 # deploy your own instance (testnet-only key, read from the environment)
 PRIVATE_KEY=0x... node deploy/deploy.mjs
@@ -214,8 +220,9 @@ PRIVATE_KEY=0x... node deploy/deploy.mjs
 # play three riddles end to end (waits for the real deadlines, about 20 minutes)
 CONTRACT=0x... PRIVATE_KEY=0x... node deploy/play.mjs
 
-# write demo-results.json and the page's recorded fallback from chain state
-CONTRACT=0x... node deploy/record.mjs
+# one won and one unsolved riddle with balance-checked payouts (throwaway accounts, no key)
+CONTRACT=0x... node deploy/payout-demo.mjs
+
 ```
 
 The scripts never print or store the key. Answers and salts of a run are
@@ -274,5 +281,5 @@ deploy/state.mjs              read-only state
 deploy/record.mjs             write the public record from chain state
 docs/index.html               the page (GitHub Pages)
 deployment.json               address and deploy transaction
-demo-results.json             every step's transaction and the final riddle records
+payout-results.json           every step's transaction, balances around each payout, final riddle records
 ```

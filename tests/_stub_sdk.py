@@ -51,6 +51,9 @@ def load():
         public=types.SimpleNamespace(view=_passthrough, write=write),
         message_raw={},
         vm=types.SimpleNamespace(UserError=UserError),
+        # gl.evm.contract_interface: the decorator for an account proxy. The
+        # logic tests never send GEN, so the decorated class is returned as is.
+        evm=types.SimpleNamespace(contract_interface=lambda declaration: declaration),
     )
     stub = types.ModuleType("genlayer")
     stub.gl = gl
